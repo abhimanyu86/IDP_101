@@ -1,0 +1,55 @@
+================================================================================
+GCP VM CONNECTION INFORMATION
+================================================================================
+
+=== LLM VM (doc-llm-server) ===
+-------------------------------
+Name:           doc-llm-server
+Zone:           asia-south1-a (Mumbai, India)
+External IP:    34.100.154.213 (Static)
+Machine Type:   n1-standard-4
+GPU:            NVIDIA Tesla T4 (15GB VRAM)
+
+Ollama Details:
+---------------
+Model:          qwen2.5:14b
+Endpoint:       http://34.100.154.213:11434
+Status Check:   http://34.100.154.213:11434/api/tags
+
+Useful Commands:
+----------------
+# Start VM
+gcloud compute instances start doc-llm-server --zone=asia-south1-a
+
+# Stop VM (saves money!)
+gcloud compute instances stop doc-llm-server --zone=asia-south1-a
+
+# SSH into VM
+gcloud compute ssh doc-llm-server --zone=asia-south1-a
+
+
+=== OCR VM (document-ocr-server) ===
+------------------------------------
+Name:           document-ocr-server
+Zone:           asia-south1-a (Mumbai, India)
+External IP:    34.93.22.47
+Machine Type:   n1-standard-4
+GPU:            NVIDIA Tesla T4 (15GB VRAM)
+
+OCR Service:
+------------
+Endpoint:       http://34.93.22.47:8000
+Health Check:   http://34.93.22.47:8000/api/health
+
+Useful Commands:
+----------------
+# Start VM
+gcloud compute instances start document-ocr-server --zone=asia-south1-a
+
+# Stop VM (saves money!)
+gcloud compute instances stop document-ocr-server --zone=asia-south1-a
+
+# SSH into VM
+gcloud compute ssh document-ocr-server --zone=asia-south1-a
+
+================================================================================
